@@ -1,4 +1,6 @@
-# Chamba: Don't just visit. Belong.
+# NotOnMap's Impact Expedition
+
+Don't just visit. Belong.
 
 A full-screen pitch page for NotOnMap's three-valley journey in Chamba, Himachal Pradesh, and a studio where travel operators put their own brand on it. Plain HTML, CSS and JavaScript, with no build step or server.
 

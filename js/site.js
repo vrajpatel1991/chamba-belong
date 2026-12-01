@@ -6,7 +6,7 @@
 
   /* ---- film ---- */
   const SC = [
-    { img: 'peak', f: [.5, .45], mist: .8, h1: "Don't just visit. Belong.", p: 'Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home.' },
+    { img: 'peak', f: [.5, .45], mist: .8, h1: B && B.co && !B.credit ? 'The Impact Expedition' : "NotOnMap's Impact Expedition", tag: "Don't just visit. Belong.", p: 'Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home.' },
     { img: 'cabin', f: [.6, .3], mist: .45, h: 'Most people stop at the meadow.', p: 'In season, 700 to 800 visitors a day reach Khajjiar, take the photo and drive back.' },
     { img: 'deodar_wall', f: [.5, .25], mist: .55, h: 'You keep walking.', p: 'One and a half to two and a half kilometres under the deodars, to a village no road reaches.' },
     { img: 'dawn', f: [.5, .6], mist: 1, r: 1, h: 'Wake at 2,100 metres.', p: 'Mystic Village. The sun comes up over Kalatop, the phone goes quiet, and the ridge is the best seat in the house.' },
@@ -19,7 +19,7 @@
   ];
   $('scenes').innerHTML = SC.map((s, i) => {
     const words = (s.h1 || s.h).split(' ').map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' '), t = s.h1 ? 'h1' : 'h2';
-    return `<div class="sc${s.r ? ' right' : ''}" data-i="${i}"><${t}>${words}</${t}><p>${esc(s.p)}</p>${i ? '' : '<div class="acts"><a class="btn big" data-go="ways" href="#ways">Find your way in</a></div>'}</div>`;
+    return `<div class="sc${s.r ? ' right' : ''}" data-i="${i}"><${t}>${words}</${t}>${s.tag ? `<p class="tag">${esc(s.tag)}</p>` : ''}<p>${esc(s.p)}</p>${i ? '' : '<div class="acts"><a class="btn big" data-go="ways" href="#ways">Find your way in</a></div>'}</div>`;
   }).join('');
   const film = document.querySelector('.film'), stageEl = document.querySelector('.stage'), els = [...document.querySelectorAll('.sc')];
   film.style.height = SC.length * 135 + 'vh';
@@ -117,7 +117,8 @@
     const r = document.documentElement.style;
     if (B) { r.setProperty('--a1', B.c1); r.setProperty('--on1', K.onC(B.c1)); r.setProperty('--a2', K.lum(B.c2) > .16 ? B.c2 : '#E0A23B'); r.setProperty('--hd', B.font === 'sans' ? 'Mukta, system-ui, sans-serif' : 'Rozha, Georgia, serif'); document.body.classList.toggle('sans', B.font === 'sans'); }
     const el = $('brand');
-    if (B && (B.co || B.logo)) { el.textContent = ''; if (B.logo) { const i = new Image(); i.src = B.logo; i.alt = B.co || 'Logo'; el.append(i); } else el.textContent = B.co; document.title = (B.ttl || "Chamba: Don't just visit. Belong.") + (B.co ? ' | ' + B.co : ''); }
+    if (B && (B.co || B.logo)) { el.textContent = ''; if (B.logo) { const i = new Image(); i.src = B.logo; i.alt = B.co || 'Logo'; el.append(i); } else el.textContent = B.co; document.title = (B.ttl || (B.credit ? "NotOnMap's Impact Expedition" : 'The Impact Expedition')) + (B.co ? ' | ' + B.co : ''); }
+    const h = document.querySelector('.sc h1'); if (h) h.innerHTML = (B && B.co && !B.credit ? 'The Impact Expedition' : "NotOnMap's Impact Expedition").split(' ').map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' ');
     $('fBrand').textContent = (B && B.co) || 'NotOnMap, Chamba';
     $('fNote').textContent = (B && B.co ? (B.credit ? 'Ground partner: NotOnMap, Chamba. ' : '') : '') + 'Draft offer, November 2026. Figures, names and travel times are being confirmed with the valleys.';
     if (B && B.co && (B.phone || B.em)) $('fNote').textContent = [B.phone, B.em, B.addr].filter(Boolean).join(', ') + '. ' + $('fNote').textContent;
