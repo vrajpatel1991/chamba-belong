@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chamba: Don't just visit. Belong.</title>
 <meta name="description" content="Three, five or eight days with host families in three valleys of Chamba, Himachal Pradesh.">
-<meta property="og:title" content="Chamba: Don't just visit. Belong."><meta property="og:description" content="Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home."><meta property="og:image" content="img/share.jpg">
+<meta property="og:title" content="Chamba: Don't just visit. Belong."><meta property="og:description" content="Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home."><meta property="og:image" content="https://vrajpatel1991.github.io/chamba-belong/img/share.jpg">
 <meta name="theme-color" content="#0b1013"><link rel="icon" href="img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/rozha-one-latin-400-normal.woff2" crossorigin><link rel="preload" as="image" href="img/peak.webp">
 <link rel="stylesheet" href="css/site.css">
@@ -39,7 +39,8 @@
 <section class="ways" id="ways"><div class="ways-h"><h2>How do you want to belong?</h2></div><div class="panels" id="panels" role="radiogroup" aria-label="Choose a journey"></div></section>
 
 <section class="days" id="days">
-  <div class="days-h"><div><h2 id="daysT"></h2><p id="daysP"></p></div><div class="seg" id="len" role="group" aria-label="Trip length"></div></div>
+  <div class="days-h"><div><h2 id="daysT"></h2><p id="daysP"></p></div><div class="tools"><div class="seg" id="len" role="group" aria-label="Trip length"></div><label class="mo">Month<select id="month"></select></label><button class="lk" id="resetSw" type="button" hidden>Undo my swaps</button><a class="lk" id="toPrint" href="#print" data-go="print">Print this itinerary</a></div></div>
+  <div class="dests" id="dests" role="group" aria-label="Choose one destination for 3 days" hidden></div>
   <div id="reelDays"></div>
 </section>
 
@@ -47,8 +48,14 @@
 <dl><div><dt>Earning</dt><dd>Households paid, and the share that stays local</dd></div><div><dt>Social</dt><dd>Work and skills for women, youth and the poorest homes</dd></div><div><dt>Cultural</dt><dd>Crafts, recipes, songs and stories kept alive</dd></div><div><dt>Land</dt><dd>Less plastic, more walking, a lighter footprint</dd></div></dl><p style="font-size:13.5px;margin:30px 0 0">Pictured: Chamba rumal. The Metropolitan Museum of Art, CC0</p></div></section>
 
 <section class="join" id="join"><img src="img/night.webp" alt="Chamba town lit up at night during the Minjar fair" loading="lazy"><div class="join-in"><p class="hi" lang="hi">चम्बा आपका है</p><h2>The fire is lit. Come and sit down.</h2><p id="joinP"></p><div class="acts"><a class="btn big" id="cta" href="#"></a><a class="btn ghost big" id="cta2" href="#"></a></div><ul class="good" id="good"></ul><p style="font-size:13.5px;opacity:.8">Pictured: The Chaugan during Minjar, Chamba town. Photo: Kalitgautam</p></div></section>
+<section class="pr" id="print" aria-labelledby="prT"><img src="img/lake.webp" alt="" loading="lazy"><div class="pr-in"><div class="pr-l"><h2 id="prT">Print this journey under your name</h2><p id="prSum" aria-live="polite"></p><p>For travel operators: add your company, logo and contact details. You get an A4 itinerary with these photographs behind every page.</p></div>
+<form class="pr-f" id="prF" novalidate><div class="two"><label>Company name<input id="p-co" autocomplete="organization" maxlength="60"></label><label>Logo (PNG, JPG or SVG)<input id="p-logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label><label>Phone or WhatsApp<input id="p-phone" type="tel" autocomplete="tel" maxlength="26" placeholder="+91"></label><label>Email<input id="p-em" type="email" autocomplete="email" maxlength="90"></label><label>Website<input id="p-web" type="url" autocomplete="url" maxlength="120"></label><label>Office address (optional)<input id="p-addr" autocomplete="street-address" maxlength="140"></label><label>Price line (optional)<input id="p-price" maxlength="60" placeholder="From INR 00,000 per person"></label><div class="cs"><label>Main colour<input type="color" id="p-c1"></label><label>Second colour<input type="color" id="p-c2"></label></div></div>
+<div class="lg" id="prLogo" hidden><img alt="Your logo" id="prLogoI"><button type="button" class="lk2" id="prLogoX">Remove logo</button></div>
+<label class="ck"><input type="checkbox" id="p-credit"> Credit NotOnMap as ground partner</label>
+<div class="acts"><button class="btn big prb" type="submit">Print itinerary</button><button class="btn ghost big prb" type="button" id="prDl">Download PDF</button></div><p class="prs" id="prS" role="status"></p><p class="prn">Your details stay in this browser.</p></form></div><small>Pictured: Chamera lake and the Pir Panjal. Photo: Amit J Sangekar</small></section>
 </main>
+<dialog class="swap" id="swap" aria-labelledby="swT"><form method="dialog"><header><div><p id="swD"></p><h3 id="swT"></h3></div><button class="x" value="" aria-label="Close">Close</button></header></form><div class="opts" id="swO"></div></dialog>
 <footer><div><b id="fBrand"></b><p id="fNote"></p></div><div><a href="studio.html">For travel operators</a><a href="credits.html">Photo credits</a><a href="mailto:info@notonmap.com">info@notonmap.com</a></div></footer>
 <noscript><style>.film{height:100vh;background:url(img/peak.webp) center/cover}</style><p style="padding:2rem">Please turn on JavaScript to see the journey. Contact: info@notonmap.com</p></noscript>
-<script src="data/trip.js"></script><script src="js/core.js"></script><script src="js/stage.js"></script><script src="js/site.js"></script>
+<script src="data/trip.js"></script><script src="js/core.js"></script><script src="js/printkit.js"></script><script src="js/stage.js"></script><script src="js/site.js"></script>
 </body></html>

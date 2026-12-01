@@ -9,6 +9,7 @@
 <div class="jr" id="jopts" role="radiogroup" aria-label="Why your client travels"></div>
 <div class="grid">
 <div><label for="len">Length</label><select id="len"><option value="3">3 days, 2 nights</option><option value="5">5 days, 4 nights</option><option value="8">8 days, 7 nights</option></select></div>
+<div id="destwrap" hidden><label for="dest">3-day destination</label><select id="dest"></select></div>
 <div><label for="month">Month</label><select id="month"></select></div>
 <div><label for="pax">Group size</label><input id="pax" type="number" min="1" max="60" inputmode="numeric"></div>
 <div><label for="lens">Group type</label><select id="lens"></select></div>
@@ -19,18 +20,21 @@
 <form id="brandF" onsubmit="return false"><div class="grid">
 <div><label for="co">Company name</label><input id="co" autocomplete="organization" maxlength="60"></div>
 <div><label for="em">Work email</label><input id="em" type="email" autocomplete="email" maxlength="90"></div>
+<div><label for="phone">Phone or WhatsApp</label><input id="phone" type="tel" autocomplete="tel" maxlength="26" placeholder="+91"></div>
 <div><label for="web">Website</label><input id="web" type="url" autocomplete="url" maxlength="120" placeholder="https://"></div>
 <div><label for="logo">Logo (PNG, JPG or SVG, under 3 MB)</label><input id="logo" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
+<div><label for="addr">Office address (optional)</label><input id="addr" autocomplete="street-address" maxlength="140"></div>
 <div><label for="ttl">Trip name</label><input id="ttl" maxlength="80"></div>
 <div><label for="price">Price line (optional)</label><input id="price" maxlength="60" placeholder="From INR 00,000 per person"></div>
 <div class="cols"><label>Main colour<input type="color" id="c1"></label><label>Second colour<input type="color" id="c2"></label></div>
 <div><label for="font">Heading style</label><select id="font"><option value="serif">Serif</option><option value="sans">Sans</option></select></div>
 </div><label class="chk"><input type="checkbox" id="credit"> Credit NotOnMap as ground partner</label></form></section>
+<section aria-labelledby="h5"><h2 id="h5">Print your itinerary</h2><p>An A4 PDF with a full-page photo behind every page, and your logo, name and contact details on each one.</p><div class="acts"><button class="btn big pdfb" id="print" type="button">Print itinerary</button><button class="btn ghost big pdfb" id="dl" type="button">Download PDF</button></div><p class="status" id="st" role="status"></p></section>
 <section aria-labelledby="h4"><h2 id="h4">Send it</h2><p>The pitch link holds your brand, contact details and itinerary inside the link itself. Anyone with the link can read them. Nothing is stored on a server.</p>
-<div class="acts"><button class="btn big" id="link" type="button">Copy pitch link</button><button class="btn ghost big" id="dl" type="button">Download PDF</button><button class="btn ghost" id="wa" type="button">Share on WhatsApp</button><button class="btn ghost" id="cp" type="button">Copy as text</button><button class="btn ghost" id="ask" type="button">Ask NotOnMap for net rates</button></div>
-<p class="status" id="st" role="status"></p><textarea id="box" readonly hidden aria-label="Text to copy"></textarea>
+<div class="acts"><button class="btn big" id="link" type="button">Copy pitch link</button><button class="btn ghost" id="wa" type="button">Share on WhatsApp</button><button class="btn ghost" id="cp" type="button">Copy as text</button><button class="btn ghost" id="ask" type="button">Ask NotOnMap for net rates</button></div>
+<p class="status" id="st2" role="status"></p><textarea id="box" readonly hidden aria-label="Text to copy"></textarea>
 <p class="fine2">Rates are net and quoted per departure; no public rates are set yet. Larger groups are split across host families in rotation. Photo credits must stay with the pitch page and PDF.</p></section>
 </main>
 <aside aria-label="Live preview"><div class="pv"><iframe id="pv" title="Live preview of your pitch page"></iframe></div><a class="btn ghost" id="open" target="_blank" rel="noopener">Open full screen</a></aside>
 </div>
-<script src="data/trip.js"></script><script src="js/core.js"></script><script src="vendor/jspdf.umd.min.js"></script><script src="js/studio.js"></script></body></html>
+<script src="data/trip.js"></script><script src="js/core.js"></script><script src="vendor/jspdf.umd.min.js"></script><script src="js/pdf.js"></script><script src="js/printkit.js"></script><script src="js/studio.js"></script></body></html>

@@ -20,6 +20,9 @@ Push to GitHub and turn on Pages (Settings > Pages > main, root). Any static hos
 ## Pitch links
 The brand and itinerary sit in the link after `#p=`, which browsers do not send to the server. Anyone holding the link can read them. Input is validated before it is shown.
 
+## Print
+At the foot of `index.html`, operators add company name, logo and contact details, then Print or Download PDF. It prints the itinerary as customised on the page. The studio has the same option. Built in the browser by `js/pdf.js` and `js/printkit.js`. Hidden on branded pitch links, which clients see.
+
 ## Swap a photo
 Replace `img/NAME.webp` (2400 px), `img/NAME-s.webp` (1100 px) and `img/NAME-d.webp` (depth map; a flat grey image also works), then edit its entry in `data/trip.js`.
 
