@@ -7,15 +7,15 @@
   /* ---- film ---- */
   const SC = [
     { img: 'peak', f: [.5, .45], mist: .8, h1: B && B.co && !B.credit ? 'The Impact Expedition' : "NotOnMap's Impact Expedition", tag: "Don't just visit. Belong.", p: 'Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home.' },
-    { img: 'cabin', f: [.6, .3], mist: .45, h: 'Most people stop at the meadow.', p: 'In season, 700 to 800 visitors a day reach Khajjiar, take the photo and drive back.' },
-    { img: 'deodar_wall', f: [.5, .25], mist: .55, h: 'You keep walking.', p: 'One and a half to two and a half kilometres under the deodars, to a village no road reaches.' },
+    { img: 'cabin', f: [.5, .55], mist: .45, h: 'Most people stop at the meadow.', p: 'In season, 700 to 800 visitors a day reach Khajjiar, take the photo and drive back.' },
+    { img: 'deodar_wall', f: [.5, .7], mist: .55, h: 'You keep walking.', p: 'One and a half to two and a half kilometres under the deodars, to a village no road reaches.' },
     { img: 'dawn', f: [.5, .6], mist: 1, r: 1, h: 'Wake at 2,100 metres.', p: 'Mystic Village. The sun comes up over Kalatop, the phone goes quiet, and the ridge is the best seat in the house.' },
-    { img: 'shepherd_bw', f: [.5, .2], mist: .25, amp: .8, h: 'Here, the host is the hero.', p: 'Gaddi shepherd families open their homes by turns, so every household earns from your stay.' },
-    { img: 'flock', f: [.5, .16], mist: .3, amp: .8, h: 'Go out with the herd.', p: 'Leave at first light with someone whose family has walked these ridges for generations.' },
-    { img: 'lake', f: [.5, .4], mist: .35, r: 1, h: 'Then down to the water.', p: 'In Saal Valley you sleep in a house built on a water mill whose wooden wheel still grinds the village flour.' },
+    { img: 'shepherd_bw', f: [.78, .5], mist: .25, amp: .8, h: 'Here, the host is the hero.', p: 'Gaddi shepherd families open their homes by turns, so every household earns from your stay.' },
+    { img: 'flock', f: [.3, .45], mist: .3, amp: .8, h: 'Work the family fields.', p: 'Out with the herd at first light, then the harvest, with a family who has worked these ridges for generations.' },
+    { img: 'lake', f: [.5, .5], mist: .35, r: 1, h: 'Then down to the water.', p: 'In Saal Valley you sleep in a house built on a water mill whose wooden wheel still grinds the village flour.' },
     { img: 'temple', f: [.5, .6], mist: .2, amp: .8, h: 'A thousand years, still in use.', p: "Chamba's Lakshmi Narayan temples, and the makers of its GI-tagged embroidered rumal." },
-    { img: 'snowwalk', f: [.5, .22], mist: .3, snow: 1, r: 1, h: 'Snow remakes the walk in.', p: 'Many of the 35 experiences run all year. Days can shift with the weather, and the village decides what is safe.' },
-    { img: 'kailash', f: [.5, .6], mist: .6, h: 'And a valley almost no one has met.', p: 'Dwat Mahadev: 21 village councils, its first homestays being readied. You come to listen.' },
+    { img: 'snowwalk', f: [.5, .5], mist: .3, snow: 1, r: 1, h: 'Snow remakes the walk in.', p: 'Many of the 35 experiences run all year. Days can shift with the weather, and the village decides what is safe.' },
+    { img: 'kailash', f: [.5, .5], mist: .6, h: 'And a valley almost no one has met.', p: 'Dwat Mahadev: 21 village councils, its first homestays being readied. You come to listen.' },
   ];
   $('scenes').innerHTML = SC.map((s, i) => {
     const words = (s.h1 || s.h).split(' ').map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' '), t = s.h1 ? 'h1' : 'h2';
@@ -44,9 +44,9 @@
   /* ---- people ---- */
   const PEOPLE = [
     ['flutes', 'wide', 'The valley turns out to meet you', "Fairs here are for the people who live here. If one falls in your week, you are in the crowd."],
-    ['gaddi_man', 'mid', 'Walk with a herder', 'Cattle out at first light, milking on the way home. Led by a villager who keeps the herd.'],
+    ['gaddi_man', 'mid', 'Sleep out on the ridge', 'A camp night on the high meadow, with a bonfire and folk songs, and the peaks at first light.'],
     ['procession', 'wide', 'Minjar, July or August', "Chamba's best-known fair fills the streets and the great lawn of the Chaugan."],
-    ['dress', 'slim', 'Wear the Gaddi dress', 'Spend a morning in the household routine, chores included.'],
+    ['dress', 'slim', 'Join the household', 'Spend a morning in the household routine, chores included.'],
     ['carving', 'mid', 'Read the carved wood', 'Temples, Kathkuni walls and mud houses, with someone from here to explain them.'],
     ['dance', 'wide', 'Stay for the dancing', 'Folk songs at the fire, elders telling the stories their grandparents told them.'],
   ];

@@ -1595,163 +1595,174 @@ window.TRIP={
 };
 window.PHOTOS={
  "peak": {
+  "cap": "Sunset over a snow ridge",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DSC02489.jpg"
+ },
+ "ridges": {
+  "cap": "Snow peaks above a mountain valley",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DJI_0019 copy.jpg"
+ },
+ "kailash": {
+  "cap": "A high glacial valley from the air",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DJI_20240814080407_0211_D.JPG"
+ },
+ "snowwalk": {
+  "cap": "Snow on the Pohlani temple trek",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "pohlani temple trek.jpg"
+ },
+ "dawn": {
+  "cap": "A ridge-top village from the air",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DJI_0128.JPG"
+ },
+ "cabin": {
+  "cap": "Morning mist on a high meadow",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "Jot.jpg"
+ },
+ "flock": {
+  "cap": "Harvest drying on a village slope",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A1883.jpg"
+ },
+ "shepherd_bw": {
+  "cap": "By the fire at home",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A6593[1].jpg"
+ },
+ "gaddi_man": {
+  "cap": "Breaking camp under the snow peaks",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "01.png"
+ },
+ "flutes": {
+  "cap": "Festival dress at a village fair",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DSC09442.jpg"
+ },
+ "procession": {
+  "cap": "Dancers at a village fair",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DSC09493.jpg"
+ },
+ "dress": {
+  "cap": "Cooking at the family hearth",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A2314.jpg"
+ },
+ "night": {
+  "cap": "A hill town lit up at night",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A0011.jpg"
+ },
+ "town": {
+  "cap": "A town on the hillside",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A9470.jpg"
+ },
+ "temple": {
+  "cap": "A temple courtyard in the hills",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "FILE14495.jpg"
+ },
+ "carving": {
+  "cap": "A wooden temple in a village square",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "6F8A5084.jpg"
+ },
+ "lake": {
+  "cap": "Rafting the river",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DJI_0743 copy.jpg"
+ },
+ "rumal": {
+  "cap": "A village in the green hills",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "07.png"
+ },
+ "dance": {
+  "cap": "A circle dance around the temple",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "DSC09647.jpg"
+ },
+ "deodar_wall": {
+  "cap": "Walkers crossing a high meadow",
+  "by": "NotOnMap",
+  "lic": "All rights reserved",
+  "lu": "",
+  "src": "",
+  "title": "08.png"
+ }
+};
+/* Photo in the link-preview image (img/share.jpg), which still uses the earlier set. Drop once share.jpg is remade. */
+window.FILM_PHOTOS=[
+ {
   "cap": "Snow peaks seen from Dalhousie",
   "by": "Aditya00010",
   "lic": "CC BY-SA 4.0",
   "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
   "src": "https://commons.wikimedia.org/wiki/File:Snowy_peaks_at_dalhousie.jpg",
   "title": "Snowy peaks at dalhousie.jpg"
- },
- "ridges": {
-  "cap": "Himalayan ranges from Dalhousie",
-  "by": "Jaikumar2000",
-  "lic": "CC BY-SA 3.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:A_View_of_himalayan_ranges_from_Dalhousie.jpg",
-  "title": "A View of himalayan ranges from Dalhousie.jpg"
- },
- "kailash": {
-  "cap": "Manimahesh Kailash, Chamba district",
-  "by": "Ashish3724",
-  "lic": "CC BY-SA 3.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Kailash_Peak_01.JPG",
-  "title": "Kailash Peak 01.JPG"
- },
- "snowwalk": {
-  "cap": "Khajjiar in winter",
-  "by": "Fotosbyshadab",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Khajjiar,_Himachal_Pradesh,_India.jpg",
-  "title": "Khajjiar, Himachal Pradesh, India.jpg"
- },
- "dawn": {
-  "cap": "Khajjiar",
-  "by": "Ashish Sharma",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:KhajjiarDalhousie.jpg",
-  "title": "KhajjiarDalhousie.jpg"
- },
- "cabin": {
-  "cap": "Khajjiar",
-  "by": "Ashish Sharma",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:KhajjiarDalhousie01.jpg",
-  "title": "KhajjiarDalhousie01.jpg"
- },
- "flock": {
-  "cap": "A shepherd and flock, Himachal Pradesh",
-  "by": "Tanvi.sharmaaa",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Shepherd_with_a_flock_of_Sheep.jpg",
-  "title": "Shepherd with a flock of Sheep.jpg"
- },
- "shepherd_bw": {
-  "cap": "A Gaddi shepherd resting",
-  "by": "Tnaush",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:A_Himalayan_Gaddi_Shepherd_taking_a_quick_break_from_shepherding.jpg",
-  "title": "A Himalayan Gaddi Shepherd taking a quick break from shepherding.jpg"
- },
- "gaddi_man": {
-  "cap": "A Gaddi man out with his herd",
-  "by": "Harvinder Chandigarh",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Gaddi_tribe_man.jpg",
-  "title": "Gaddi tribe man.jpg"
- },
- "flutes": {
-  "cap": "Flute players in procession",
-  "by": "Kalitgautam",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Traditional_Flute_Players.jpg",
-  "title": "Traditional Flute Players.jpg"
- },
- "procession": {
-  "cap": "Minjar fair procession, Chamba town",
-  "by": "Kalitgautam",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Procession_in_the_Minjar_fair_of_Chamba.jpg",
-  "title": "Procession in the Minjar fair of Chamba.jpg"
- },
- "dress": {
-  "cap": "Traditional dress and horn",
-  "by": "Kalitgautam",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Traditional_Dress_and_Traditional_Instrument.jpg",
-  "title": "Traditional Dress and Traditional Instrument.jpg"
- },
- "night": {
-  "cap": "The Chaugan during Minjar, Chamba town",
-  "by": "Kalitgautam",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Chamba_Chowgan_during_Minjar.jpg",
-  "title": "Chamba Chowgan during Minjar.jpg"
- },
- "town": {
-  "cap": "Chamba town",
-  "by": "Piyush Tripathi",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Chamba_l_Himachal_Pradesh.jpg",
-  "title": "Chamba l Himachal Pradesh.jpg"
- },
- "temple": {
-  "cap": "Lakshmi Narayan temples, Chamba town",
-  "by": "Varun Shiv Kapur",
-  "lic": "CC BY 2.0",
-  "lu": "https://creativecommons.org/licenses/by/2.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Lakshmi_Narayan_Temples_in_a_row_(6132466715).jpg",
-  "title": "Lakshmi Narayan Temples in a row (6132466715).jpg"
- },
- "carving": {
-  "cap": "Lakshana Devi temple, Bharmour",
-  "by": "Dhruvaeng / derivative:   UnpetitproleX",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Facade_of_Lakshana_Devi_Temple,_Bharmour_(edited).jpg",
-  "title": "Facade of Lakshana Devi Temple, Bharmour (edited).jpg"
- },
- "lake": {
-  "cap": "Chamera lake and the Pir Panjal",
-  "by": "Amit J Sangekar",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Pir_Panjal_%26_Chamera_Lake.jpg",
-  "title": "Pir Panjal & Chamera Lake.jpg"
- },
- "rumal": {
-  "cap": "Chamba rumal, The Met",
-  "by": "The Metropolitan Museum of Art",
-  "lic": "CC0",
-  "lu": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:MET_DP227595.jpg",
-  "title": "MET DP227595.jpg"
- },
- "dance": {
-  "cap": "Chambyali traditional dance",
-  "by": "Kalitgautam",
-  "lic": "CC BY-SA 4.0",
-  "lu": "https://creativecommons.org/licenses/by-sa/4.0/",
-  "src": "https://commons.wikimedia.org/wiki/File:Chambeyali_traditional_dance.jpg",
-  "title": "Chambeyali traditional dance.jpg"
- },
- "deodar_wall": {
-  "cap": "Deodar forest, Himachal Pradesh",
-  "by": "Rishabh Dharmani",
-  "lic": "Unsplash License",
-  "lu": "https://unsplash.com/license",
-  "src": "https://unsplash.com/photos/UT50eeaOz1Q",
-  "title": "UT50eeaOz1Q"
  }
-};
+];
