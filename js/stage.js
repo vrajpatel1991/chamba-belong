@@ -43,9 +43,10 @@ void main(){vec2 u=v;float a,b;vec3 ca=smp(A,dA,u,sA,fA,pA,a),cb=smp(B,dB,u,sB,f
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     const tex = img => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
     const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-    const small = Math.min(screen.width, screen.height) < 600;
+    // small: render cap for phones; lowres: use the 1100px photos only where the canvas is too small to need more
+    const small = Math.min(screen.width, screen.height) < 600, lowres = Math.max(innerWidth, innerHeight) * Math.min(devicePixelRatio || 1, 1.5) < 1100;
     const st = scenes.map(() => null), pending = [];
-    const need = i => { if (i < 0 || i >= scenes.length) return; return pending[i] ||= Promise.all([load(`img/${scenes[i].img}${small ? '-s' : ''}.webp?v=e6c8418`), load(`img/${scenes[i].img}-d.webp?v=e6c8418`)]).then(([a, d]) => { st[i] = { t: tex(a), d: tex(d), s: [a.naturalWidth, a.naturalHeight] }; }).catch(() => { pending[i] = null; }); };
+    const need = i => { if (i < 0 || i >= scenes.length) return; return pending[i] ||= Promise.all([load(`img/${scenes[i].img}${lowres ? '-s' : ''}.webp?v=e6c8418`), load(`img/${scenes[i].img}-d.webp?v=e6c8418`)]).then(([a, d]) => { st[i] = { t: tex(a), d: tex(d), s: [a.naturalWidth, a.naturalHeight] }; }).catch(() => { pending[i] = null; }); };
     let m = [0, 0], mt = [0, 0], shown = -1;
     addEventListener('pointermove', e => { mt = [(e.clientX / innerWidth - .5) * 2, (.5 - e.clientY / innerHeight) * 2]; }, { passive: true });
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -54,6 +55,8 @@ void main(){vec2 u=v;float a,b;vec3 ca=smp(A,dA,u,sA,fA,pA,a),cb=smp(B,dB,u,sB,f
       if (canvas.width !== w || canvas.height !== hh) { canvas.width = w; canvas.height = hh; gl.viewport(0, 0, w, hh); }
       const N = scenes.length, p = Math.max(0, Math.min(N - 1e-4, pos)), i = Math.floor(p), f = p - i;
       need(i); need(i + 1); if (f > .4) need(i + 2);
+      // free photos far from the current scene so phones keep GPU memory low
+      st.forEach((s, k) => { if (s && k !== shown && (k < i - 1 || k > i + 2)) { gl.deleteTexture(s.t); gl.deleteTexture(s.d); st[k] = null; pending[k] = null; } });
       const a = st[i] || st[shown]; if (!a) return false; if (st[i]) shown = i;
       const j = Math.min(N - 1, i + 1), bR = st[j] && st[i] ? st[j] : a;
       const x = i < N - 1 && st[j] && st[i] ? Math.max(0, Math.min(1, (f - .68) / .32)) : 0;

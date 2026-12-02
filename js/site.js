@@ -7,16 +7,19 @@
   /* ---- film ---- */
   const SC = [
     { img: 'peak', f: [.5, .45], mist: .8, h1: B && B.co && !B.credit ? 'The Impact Expedition' : "NotOnMap's Impact Expedition", tag: "Don't just visit. Belong.", p: 'Three valleys of Chamba, Himachal Pradesh, lived with the families who call them home.' },
-    { img: 'cabin', f: [.5, .55], mist: .45, h: 'Most people stop at the meadow.', p: 'In season, 700 to 800 visitors a day reach Khajjiar, take the photo and drive back.' },
-    { img: 'deodar_wall', f: [.5, .7], mist: .55, h: 'You keep walking.', p: 'One and a half to two and a half kilometres under the deodars, to a village no road reaches.' },
-    { img: 'dawn', f: [.5, .6], mist: 1, r: 1, h: 'Wake at 2,100 metres.', p: 'Mystic Village. The sun comes up over Kalatop, the phone goes quiet, and the ridge is the best seat in the house.' },
-    { img: 'shepherd_bw', f: [.78, .5], mist: .25, amp: .8, h: 'Here, the host is the hero.', p: 'Gaddi shepherd families open their homes by turns, so every household earns from your stay.' },
-    { img: 'flock', f: [.3, .45], mist: .3, amp: .8, h: 'Work the family fields.', p: 'Out with the herd at first light, then the harvest, with a family who has worked these ridges for generations.' },
-    { img: 'lake', f: [.5, .5], mist: .35, r: 1, h: 'Then down to the water.', p: 'In Saal Valley you sleep in a house built on a water mill whose wooden wheel still grinds the village flour.' },
-    { img: 'temple', f: [.5, .6], mist: .2, amp: .8, h: 'A thousand years, still in use.', p: "Chamba's Lakshmi Narayan temples, and the makers of its GI-tagged embroidered rumal." },
-    { img: 'snowwalk', f: [.5, .5], mist: .3, snow: 1, r: 1, h: 'Snow remakes the walk in.', p: 'Many of the 35 experiences run all year. Days can shift with the weather, and the village decides what is safe.' },
+    { img: 'cabin', f: [.5, .55], fp: .36, mist: .45, h: 'Most people stop at the meadow.', p: 'In season, 700 to 800 visitors a day reach Khajjiar, take the photo and drive back.' },
+    { img: 'deodar_wall', f: [.5, .7], fp: .74, mist: .55, h: 'You keep walking.', p: 'One and a half to two and a half kilometres under the deodars, to a village no road reaches.' },
+    { img: 'dawn', f: [.5, .6], fp: .62, mist: 1, r: 1, h: 'Wake at 2,100 metres.', p: 'Mystic Village. The sun comes up over Kalatop, the phone goes quiet, and the ridge is the best seat in the house.' },
+    { img: 'shepherd_bw', f: [.78, .5], fp: .74, mist: .25, amp: .8, h: 'Here, the host is the hero.', p: 'Gaddi shepherd families open their homes by turns, so every household earns from your stay.' },
+    { img: 'flock', f: [.3, .45], fp: .5, mist: .3, amp: .8, h: 'Work the family fields.', p: 'Out with the herd at first light, then the harvest, with a family who has worked these ridges for generations.' },
+    { img: 'lake', f: [.5, .5], fp: .25, mist: .35, r: 1, h: 'Then down to the water.', p: 'In Saal Valley you sleep in a house built on a water mill whose wooden wheel still grinds the village flour.' },
+    { img: 'temple', f: [.5, .6], fp: .36, mist: .2, amp: .8, h: 'A thousand years, still in use.', p: "Chamba's Lakshmi Narayan temples, and the makers of its GI-tagged embroidered rumal." },
+    { img: 'snowwalk', f: [.5, .5], fp: .65, mist: .3, snow: 1, r: 1, h: 'Snow remakes the walk in.', p: 'Many of the 35 experiences run all year. Days can shift with the weather, and the village decides what is safe.' },
     { img: 'kailash', f: [.5, .5], mist: .6, h: 'And a valley almost no one has met.', p: 'Dwat Mahadev: 21 village councils, its first homestays being readied. You come to listen.' },
   ];
+  /* tall screens show about a third of each photo's width: aim that third at the subject (fp) */
+  const tallQ = matchMedia('(orientation: portrait)'), aim = () => SC.forEach(s => { s.f0 ||= s.f; s.f = tallQ.matches && s.fp != null ? [s.fp, s.f0[1]] : s.f0; });
+  aim(); tallQ.addEventListener('change', aim);
   $('scenes').innerHTML = SC.map((s, i) => {
     const words = (s.h1 || s.h).split(' ').map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' '), t = s.h1 ? 'h1' : 'h2';
     return `<div class="sc${s.r ? ' right' : ''}" data-i="${i}"><${t}>${words}</${t}>${s.tag ? `<p class="tag">${esc(s.tag)}</p>` : ''}<p>${esc(s.p)}</p>${i ? '' : '<div class="acts"><a class="btn big" data-go="ways" href="#ways">Find your way in</a></div>'}</div>`;
@@ -37,7 +40,9 @@
   $('stops').innerHTML = ST.map(s => `<li><b>${s[2]}</b><span>${s[3]}</span></li>`).join('');
   const li = [...$('stops').children]; svg.setAttribute('preserveAspectRatio', 'none');
   rl.setAttribute('vector-effect', 'non-scaling-stroke'); rl.style.strokeDasharray = L;
-  function place() { const r = svg.getBoundingClientRect(), o = svg.parentElement.getBoundingClientRect(); ST.forEach((s, i) => { const x = clamp(s[0] / 1400 * r.width, innerWidth < 760 ? 48 : 90, innerWidth - (innerWidth < 760 ? 48 : 90)); li[i].style.left = x + 'px'; li[i].style.top = (r.top - o.top + s[1] / 460 * r.height + (s[4] > 0 ? 26 : -18 - li[i].offsetHeight)) + 'px'; }); dot.setAttribute('transform', ''); }
+  /* phones: the line is drawn wider than the screen and pans with the dot, so the stops keep their room */
+  const pans = () => innerWidth < 760, stopsEl = $('stops');
+  function place() { const r = svg.getBoundingClientRect(), o = svg.parentElement.getBoundingClientRect(); ST.forEach((s, i) => { const x = pans() ? clamp(s[0] / 1400 * r.width, 66, r.width - 66) : clamp(s[0] / 1400 * r.width, 90, innerWidth - 90); li[i].style.left = x + 'px'; li[i].style.top = (r.top - o.top + s[1] / 460 * r.height + (s[4] > 0 ? 26 : -18 - li[i].offsetHeight)) + 'px'; }); dot.setAttribute('transform', ''); }
   addEventListener('resize', place); place();
   const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
 
@@ -152,7 +157,7 @@
     const t = target(); pos = RM || Math.abs(t - pos) > 1.6 ? t : pos + (t - pos) * (1 - Math.exp(-dt * 7));
     const fr = film.getBoundingClientRect();
     if (fr.bottom > 0) {
-      if (stage) stage.draw(pos, now / 1000); else stageEl.style.backgroundImage = `url(img/${SC[Math.min(SC.length - 1, Math.floor(pos + .2))].img}.webp?v=e6c8418)`;
+      if (stage && !$('gl').classList.contains('lost')) stage.draw(pos, now / 1000); else stageEl.style.backgroundImage = `url(img/${SC[Math.min(SC.length - 1, Math.floor(pos + .2))].img}.webp?v=e6c8418)`;
       els.forEach((el, i) => {
         const f = pos - i, a = i === 0 ? 1 : ease(clamp((f + .12) / .24)), z = 1 - clamp((f - .62) / .16);
         const o = f < -.12 || f > .8 ? 0 : Math.min(a, i === SC.length - 1 ? 1 : z);
@@ -165,7 +170,8 @@
     if (rr.top < innerHeight && rr.bottom > 0) {
       rl.style.strokeDashoffset = L * (1 - rp); const q = rl.getPointAtLength(L * rp); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); svg.style.setProperty('--p', rp);
       const bx = svg.getBoundingClientRect(), k = (bx.width / 1400) / (bx.height / 460); dot.setAttribute('transform', `translate(${q.x} ${q.y}) scale(${1 / k} 1) translate(${-q.x} ${-q.y})`);
-      ST.forEach((s, i) => li[i].classList.toggle('on', q.x >= s[0] - 12)); if (!RM) document.querySelector('.route-bg').style.transform = `translateX(${(rp - .5) * -5}%)`;
+      ST.forEach((s, i) => li[i].classList.toggle('on', q.x >= s[0] - 12));
+      const tx = pans() ? clamp(innerWidth / 2 - q.x / 1400 * bx.width, innerWidth - bx.width, 0) : 0; svg.style.transform = stopsEl.style.transform = tx ? `translateX(${tx}px)` : ''; if (!RM) document.querySelector('.route-bg').style.transform = `translateX(${(rp - .5) * -5}%)`;
     }
     const pe = $('people'), pr = pe.getBoundingClientRect();
     if (pr.top < innerHeight && pr.bottom > 0) { const p = prog(pe), max = strip.scrollWidth - innerWidth; strip.style.transform = `translate3d(${-p * max}px,0,0)`; if (!RM) pfs.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', clamp((r.left + r.width / 2 - innerWidth / 2) / innerWidth, -1, 1)); }); }
