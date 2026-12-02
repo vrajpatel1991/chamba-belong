@@ -22,7 +22,7 @@ window.makePDF = async (S, rawB) => {
   const FX = { shepherd_bw: [.8, .5], flock: [.25, .5], gaddi_man: [.35, .5], flutes: [.4, .5], dress: [.3, .5], deodar_wall: [.5, .8] };
   const TOPBOX = new Set(['flock', 'cabin', 'snowwalk', 'deodar_wall']); /* subject sits low in these photos, so the box goes above it */
   const used = new Set(), cache = {};
-  const bg = async k => { used.add(k); return cache[k] ||= await (async () => { const im = await loadImg(`img/${k}.webp`), [fx, fy] = FX[k] || [.5, .5], R = W / H; let w = im.naturalWidth, h = im.naturalHeight, sw = w, sh = h; if (w / h > R) sw = h * R; else sh = w / R; const c = document.createElement('canvas'); c.width = 1240; c.height = 1754; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, (w - sw) * fx, (h - sh) * fy, sw, sh, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .8); })(); };
+  const bg = async k => { used.add(k); return cache[k] ||= await (async () => { const im = await loadImg(`img/${k}.webp?v=e6c8418`), [fx, fy] = FX[k] || [.5, .5], R = W / H; let w = im.naturalWidth, h = im.naturalHeight, sw = w, sh = h; if (w / h > R) sw = h * R; else sh = w / R; const c = document.createElement('canvas'); c.width = 1240; c.height = 1754; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, (w - sw) * fx, (h - sh) * fy, sw, sh, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .8); })(); };
 
   /* logo, with a dark plate if the artwork is too pale for a light one */
   let logo = null;

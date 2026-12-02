@@ -24,7 +24,7 @@
   const film = document.querySelector('.film'), stageEl = document.querySelector('.stage'), els = [...document.querySelectorAll('.sc')];
   film.style.height = SC.length * 135 + 'vh';
   const stage = Stage.create($('gl'), SC, { reduced: RM });
-  stageEl.style.backgroundImage = `url(img/${SC[0].img}.webp)`;
+  stageEl.style.backgroundImage = `url(img/${SC[0].img}.webp?v=e6c8418)`;
   if (!stage) $('gl').style.display = 'none';
   let pos = 0, lastPic = -1;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -50,14 +50,14 @@
     ['carving', 'mid', 'Read the carved wood', 'Temples, Kathkuni walls and mud houses, with someone from here to explain them.'],
     ['dance', 'wide', 'Stay for the dancing', 'Folk songs at the fire, elders telling the stories their grandparents told them.'],
   ];
-  $('strip').innerHTML = PEOPLE.map(p => `<figure class="pf ${p[1]}"><img src="img/${p[0]}.webp" alt="${esc(PH[p[0]].cap)}" loading="lazy"><figcaption><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p></figcaption><small>${esc(pic(p[0]))}</small></figure>`).join('');
+  $('strip').innerHTML = PEOPLE.map(p => `<figure class="pf ${p[1]}"><img src="img/${p[0]}.webp?v=e6c8418" alt="${esc(PH[p[0]].cap)}" loading="lazy"><figcaption><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p></figcaption><small>${esc(pic(p[0]))}</small></figure>`).join('');
   const strip = $('strip'), pfs = [...strip.children];
 
   /* ---- ways + days ---- */
-  $('panels').innerHTML = K.J.map(j => `<button class="pn" role="radio" data-k="${j.k}" aria-checked="false"><img src="img/${j.hero}.webp" alt="" loading="lazy"><div><b>${esc(j.reason)}</b><span>${esc(j.promise)}</span></div></button>`).join('');
+  $('panels').innerHTML = K.J.map(j => `<button class="pn" role="radio" data-k="${j.k}" aria-checked="false"><img src="img/${j.hero}.webp?v=e6c8418" alt="" loading="lazy"><div><b>${esc(j.reason)}</b><span>${esc(j.promise)}</span></div></button>`).join('');
   $('len').innerHTML = ['3', '5', '8'].map(n => `<button data-n="${n}">${n} days</button>`).join('');
   $('month').innerHTML = K.MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
-  $('dests').innerHTML = Object.entries(K.DEST).map(([k, v]) => `<button type="button" data-k="${k}"><img src="img/${v.img}.webp" alt="" loading="lazy"><span><b>${esc(v.name)}</b>${esc(v.note)}</span><small>${esc(pic(v.img))}</small></button>`).join('');
+  $('dests').innerHTML = Object.entries(K.DEST).map(([k, v]) => `<button type="button" data-k="${k}"><img src="img/${v.img}.webp?v=e6c8418" alt="" loading="lazy"><span><b>${esc(v.name)}</b>${esc(v.note)}</span><small>${esc(pic(v.img))}</small></button>`).join('');
   const slots = d => d.slots.map(s => `<li class="${s.orig ? '' : 'mine'}"><b>${K.SL[s.s]}</b><span>${esc(s.t)}${s.c ? `<em>Led by ${esc(s.c.led)}, ${esc(s.c.len)}${K.flags(s.c, S).map(f => '. ' + esc(f)).join('')}</em>` : ''}</span><button type="button" class="sw" data-sk="${s.sk}" aria-label="Swap the ${K.SL[s.s].toLowerCase()} of day ${d.num}">${s.orig ? 'Swap' : 'Change'}</button></li>`).join('') + `<li><b>Tonight</b><span>${esc(d.stayT)}</span></li>`;
   function head(P) {
     document.querySelectorAll('.pn').forEach(b => { const on = b.dataset.k === S.j; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
@@ -74,7 +74,7 @@
   }
   function days() {
     const P = K.plan(S); head(P);
-    $('reelDays').innerHTML = P.days.map(d => `<article class="dy" data-d="${d.num}"><img src="img/${d.ph}.webp" alt="" loading="lazy"><div class="dy-in"><span class="dy-n" aria-hidden="true">${d.num}</span><span class="v">Day ${d.num}, ${esc(d.valley)}</span><h3>${esc(d.h)}</h3><ul class="sl">${slots(d)}</ul>${d.leave ? `<p class="nt">${esc(d.leave)}</p>` : ''}${d.check ? `<p class="nt">To confirm: ${esc(d.check)}</p>` : ''}</div><small>${esc(pic(d.ph))}</small></article>`).join('');
+    $('reelDays').innerHTML = P.days.map(d => `<article class="dy" data-d="${d.num}"><img src="img/${d.ph}.webp?v=e6c8418" alt="" loading="lazy"><div class="dy-in"><span class="dy-n" aria-hidden="true">${d.num}</span><span class="v">Day ${d.num}, ${esc(d.valley)}</span><h3>${esc(d.h)}</h3><ul class="sl">${slots(d)}</ul>${d.leave ? `<p class="nt">${esc(d.leave)}</p>` : ''}${d.check ? `<p class="nt">To confirm: ${esc(d.check)}</p>` : ''}</div><small>${esc(pic(d.ph))}</small></article>`).join('');
   }
   /* refresh only the session lists, so the page does not jump after a swap */
   function sessions() { const P = K.plan(S); head(P); P.days.forEach(d => { document.querySelector(`.dy[data-d="${d.num}"] .sl`).innerHTML = slots(d); }); }
@@ -152,7 +152,7 @@
     const t = target(); pos = RM || Math.abs(t - pos) > 1.6 ? t : pos + (t - pos) * (1 - Math.exp(-dt * 7));
     const fr = film.getBoundingClientRect();
     if (fr.bottom > 0) {
-      if (stage) stage.draw(pos, now / 1000); else stageEl.style.backgroundImage = `url(img/${SC[Math.min(SC.length - 1, Math.floor(pos + .2))].img}.webp)`;
+      if (stage) stage.draw(pos, now / 1000); else stageEl.style.backgroundImage = `url(img/${SC[Math.min(SC.length - 1, Math.floor(pos + .2))].img}.webp?v=e6c8418)`;
       els.forEach((el, i) => {
         const f = pos - i, a = i === 0 ? 1 : ease(clamp((f + .12) / .24)), z = 1 - clamp((f - .62) / .16);
         const o = f < -.12 || f > .8 ? 0 : Math.min(a, i === SC.length - 1 ? 1 : z);

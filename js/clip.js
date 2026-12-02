@@ -4,7 +4,7 @@
   if (!v) return;
   const tall = matchMedia('(orientation: portrait) and (max-width: 760px)').matches;
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (tall) { v.poster = v.dataset.tallPoster; document.getElementById('clipFull').href = 'film/chamba-vertical.mp4'; }
+  if (tall) { v.poster = v.dataset.tallPoster; document.getElementById('clipFull').href = 'film/chamba-vertical.mp4?v=e6c8418'; }
   v.src = tall ? v.dataset.tall : v.dataset.wide;
 
   let wanted = !RM, seen = false;

@@ -45,7 +45,7 @@ void main(){vec2 u=v;float a,b;vec3 ca=smp(A,dA,u,sA,fA,pA,a),cb=smp(B,dB,u,sB,f
     const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
     const small = Math.min(screen.width, screen.height) < 600;
     const st = scenes.map(() => null), pending = [];
-    const need = i => { if (i < 0 || i >= scenes.length) return; return pending[i] ||= Promise.all([load(`img/${scenes[i].img}${small ? '-s' : ''}.webp`), load(`img/${scenes[i].img}-d.webp`)]).then(([a, d]) => { st[i] = { t: tex(a), d: tex(d), s: [a.naturalWidth, a.naturalHeight] }; }).catch(() => { pending[i] = null; }); };
+    const need = i => { if (i < 0 || i >= scenes.length) return; return pending[i] ||= Promise.all([load(`img/${scenes[i].img}${small ? '-s' : ''}.webp?v=e6c8418`), load(`img/${scenes[i].img}-d.webp?v=e6c8418`)]).then(([a, d]) => { st[i] = { t: tex(a), d: tex(d), s: [a.naturalWidth, a.naturalHeight] }; }).catch(() => { pending[i] = null; }); };
     let m = [0, 0], mt = [0, 0], shown = -1;
     addEventListener('pointermove', e => { mt = [(e.clientX / innerWidth - .5) * 2, (.5 - e.clientY / innerHeight) * 2]; }, { passive: true });
     const lerp = (a, b, t) => a + (b - a) * t;

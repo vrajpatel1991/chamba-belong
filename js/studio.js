@@ -6,7 +6,7 @@
   $('dest').innerHTML = Object.entries(K.DEST).map(([k, v]) => `<option value="${k}">${esc(v.name)}: ${esc(v.note)}</option>`).join('');
   $('month').innerHTML = MONTHS.map((m, i) => `<option value="${i}">${m}</option>`).join('');
   $('lens').innerHTML = Object.entries(LENS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
-  $('jopts').innerHTML = J.map(j => `<button type="button" role="radio" data-k="${j.k}" title="${esc(j.promise)}"><img src="img/${j.hero}-s.webp" alt=""><span>${esc(j.reason)}</span></button>`).join('');
+  $('jopts').innerHTML = J.map(j => `<button type="button" role="radio" data-k="${j.k}" title="${esc(j.promise)}"><img src="img/${j.hero}-s.webp?v=e6c8418" alt=""><span>${esc(j.reason)}</span></button>`).join('');
   F.forEach(k => $(k).value = B[k]); $('credit').checked = B.credit;
   const say = (t, bad) => ['st', 'st2'].forEach(i => { $(i).textContent = t; $(i).className = 'status' + (bad ? ' err' : ''); });
   const linkUrl = () => new URL('index.html', location.href).href.split('#')[0] + '#p=' + K.encode(S, { ...K.cleanB(B), logo: small });
@@ -19,7 +19,7 @@
     const P = plan(S); let n = 0, fl = 0;
     document.querySelectorAll('#jopts button').forEach(b => b.setAttribute('aria-checked', b.dataset.k === S.j));
     ['len', 'dest', 'month', 'pax', 'lens', 'age'].forEach(k => $(k).value = S[k]); $('destwrap').hidden = S.len !== '3'; $('agewrap').hidden = !['family', 'school'].includes(S.lens);
-    $('days').innerHTML = P.days.map(d => `<article class="dc"><img src="img/${d.ph}-s.webp" alt="" loading="lazy"><div><span class="v">Day ${d.num}, ${esc(d.valley)}</span><h3>${esc(d.h)}</h3>${d.slots.map(s => {
+    $('days').innerHTML = P.days.map(d => `<article class="dc"><img src="img/${d.ph}-s.webp?v=e6c8418" alt="" loading="lazy"><div><span class="v">Day ${d.num}, ${esc(d.valley)}</span><h3>${esc(d.h)}</h3>${d.slots.map(s => {
       if (!s.free) n++; const f = s.c ? flags(s.c, S) : []; fl += f.length;
       const opts = K.options(d, s.s);
       const meta = s.c ? `Led by ${esc(s.c.led)}, ${esc(s.c.len)}, ${esc(PLACE[s.c.p])}${f.length ? ` <span class="flag">${f.map(esc).join(', ')}</span>` : ''}${s.c.chk ? ` To confirm: ${esc(s.c.chk)}` : ''}` : '';
